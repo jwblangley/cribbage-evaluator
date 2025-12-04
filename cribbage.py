@@ -60,6 +60,8 @@ class Card:
 
 
 def score(cards: list[Card]) -> int:
+    assert len(set(cards)) == len(cards), "Hand must not contain duplicate cards"
+
     if len(cards) == 0:
         return 0
 
@@ -70,14 +72,30 @@ def score(cards: list[Card]) -> int:
         )
     )
 
+    # Sum of 31
+    if sum(c.value for c in cards) == 31:
+        total += 2
+
+    # fifteens
     total += 2 * len(
         [fifteens for fifteens in all_combos if sum(c.value for c in fifteens) == 15]
+    )
+
+    # pairs
+    # could evaluate only 2 card combos, but we have already permutated all combos
+    total += 2 * len(
+        [
+            pairs
+            for pairs in all_combos
+            if len(pairs) == 2 and pairs[0].rank == pairs[1].rank
+        ]
     )
 
     return total
 
 
-CARDS = [Card(s, r) for s, r in itertools.product(SUITES, RANKS)]
+CARDS = set(Card(s, r) for s, r in itertools.product(SUITES, RANKS))
+assert len(CARDS) == 52
 
 if __name__ == "__main__":
-    print([c.value for c in CARDS])
+    print(CARDS)
