@@ -91,6 +91,10 @@ def score(cards: list[Card]) -> int:
         ]
     )
 
+    # TODO: runs
+    # TODO: flush
+    # TODO: jack in the box?
+
     return total
 
 
