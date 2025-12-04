@@ -23,6 +23,7 @@ RANKS = [
     "K",
 ]
 
+
 class Card:
     def __init__(self, suite: str, rank: str):
         assert suite in SUITES
@@ -57,18 +58,26 @@ class Card:
             case _:
                 return int(self.rank)
 
+
 def score(cards: list[Card]) -> int:
     if len(cards) == 0:
         return 0
 
     total = 0
-    all_combos = list(itertools.chain.from_iterable(itertools.combinations(cards, r) for r in range(1, len(cards) + 1)))
+    all_combos = list(
+        itertools.chain.from_iterable(
+            itertools.combinations(cards, r) for r in range(1, len(cards) + 1)
+        )
+    )
 
-    total += 2 * len([fifteens for fifteens in all_combos if sum(c.value for c in fifteens) == 15])
+    total += 2 * len(
+        [fifteens for fifteens in all_combos if sum(c.value for c in fifteens) == 15]
+    )
 
     return total
 
-CARDS = [ Card(s,r) for s,r in itertools.product(SUITES, RANKS) ]
+
+CARDS = [Card(s, r) for s, r in itertools.product(SUITES, RANKS)]
 
 if __name__ == "__main__":
     print([c.value for c in CARDS])
